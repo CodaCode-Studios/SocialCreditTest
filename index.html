@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTIMATE SOCIAL CREDIT TEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+      --bg-paper: #f7f4ef;
+      --surface: #ffffff;
+      --crimson: #c8102e;
+      --crimson-dark: #9e0b22;
+      --gold: #d4af37;
+      --ink: #141414;
+      --muted: #5c5c5c;
+      --green: #0a8738;
+      --danger: #d91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Google Sans", "Inter", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Minimalist Top Banner */
+    header {
+      width: 100%;
+      background-color: var(--crimson);
+      color: #ffffff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .hud-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .score-box {
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 6px 14px;
+      text-align: right;
+    }
+
+    .score-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+    }
+
+    #score-display {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #score-display.negative {
+      color: var(--danger);
+    }
+
+    /* Main Container & Flat Poster Card */
+    main {
+      width: 100%;
+      max-width: 760px;
+      padding: 36px 20px 60px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 2px solid var(--ink);
+      border-top: 8px solid var(--crimson);
+      border-radius: 6px;
+      padding: 40px 36px;
+      box-shadow: 6px 6px 0 var(--ink);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography & Buttons */
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 900;
+      color: var(--crimson);
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--ink);
+      background-color: var(--bg-paper);
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background-color: var(--crimson);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 14px 34px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--crimson-dark);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Progress Bar & Question Layout */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background-color: #e6e1d8;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    #progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--crimson);
+      transition: width 0.25s ease;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background-color: var(--bg-paper);
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
+      padding: 4px 12px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      margin-bottom: 16px;
+    }
+
+    #question-text {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    #question-media {
+      margin: 0 auto 24px;
+      max-width: 320px;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+    }
+
+    #question-media img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      padding: 24px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Minimalist Option Cards */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .option-btn {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background-color 0.12s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover {
+      background-color: #fdf6f6;
+      border-color: var(--crimson);
+      transform: translateX(4px);
+    }
+
+    .opt-letter {
+      background-color: var(--crimson);
+      color: #ffffff;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* Reaction Card Overlay */
+    #reaction-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .reaction-modal {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--surface);
+      border: 3px solid var(--ink);
+      border-top: 8px solid var(--crimson);
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .card-stage {
+      container-type: inline-size;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background-color: #c84b3c;
+      margin-bottom: 18px;
+    }
+
+    .card-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #card-delta-text {
+      position: absolute;
+      top: 6%;
+      left: 20%;
+      width: 50%;
+      height: 24%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Google Sans", "Arial Black", sans-serif;
+      font-weight: 900;
+      font-size: 11cqw;
+      color: #ffffff;
+      text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+
+
+
+    #card-delta-text.plus-color {
+      color: #5cff6c;
+    }
+
+    #card-delta-text.minus-color {
+      color: #ff3b3b;
+    }
+
+    #reaction-note {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .final-score-big {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--crimson);
+      margin: 14px 0;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+    <header>
+    <div class="hud-title">🍦 BING CHILLING // SOCIAL CREDIT TEST</div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <button id="music-toggle-btn" onclick="toggleMusic()" style="background: #ffffff; color: #141414; border: 2px solid #d4af37; border-radius: 4px; padding: 8px 12px; font-weight: 800; font-size: 0.75rem; cursor: pointer;">
+        🔊 BGM: ON
+      </button>
+        <button id="admin-open-btn" onclick="openAdminModal()" style="background: #141414; color: #d4af37; border: 2px solid #d4af37; border-radius: 4px; padding: 8px 12px; font-weight: 800; font-size: 0.75rem; cursor: pointer;">
+        🔒 ADMIN
+      </button>
+      <div class="score-box">
+        <div class="score-label">SOCIAL CREDIT</div>
+        <div id="score-display">0</div>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="app-container">
+        <section id="start-screen" class="panel">
+      <h1 class="hero-title">ULTIMATE SOCIAL CREDIT TEST</h1>
+      <p class="hero-sub">31 Questions. Zero Margin for Error. Unlimited Bing Chilling.</p>
+      <p class="disclaimer">
+        This is not meant to offend anyone in any way. I am Chinese myself. This is purely for entertainment purposes only.
+      </p>
+      <button class="btn-primary" onclick="startQuiz()">START TEST</button>
+    </section>
+
+    <section id="quiz-screen" class="panel hidden">
+      <div class="progress-bar-wrap">
+        <div id="progress-fill"></div>
+      </div>
+      <div class="q-badge" id="q-counter">QUESTION 1 OF 31</div>
+      <h2 id="question-text">Question goes here</h2>
+
+      <div id="question-media" class="hidden">
+        <img id="question-img" src="" alt="Question visual" onerror="handleImgError(this)" />
+        <div id="media-fallback" class="media-fallback hidden"></div>
+      </div>
+
+      <div class="options-grid" id="options-container"></div>
+    </section>
+
+    <section id="end-screen" class="panel hidden">
+      <h1 class="hero-title">TEST COMPLETE</h1>
+      <p class="hero-sub">FINAL SOCIAL CREDIT SCORE:</p>
+      <div class="final-score-big" id="final-score-text">0</div>
+      <div>
+        <span class="rank-badge" id="final-rank-text">RANK: CITIZEN</span>
+      </div>
+      <div id="final-score-exact" style="font-size: 0.65rem; color: var(--muted); border: 1px solid #ccc; border-radius: 3px; padding: 4px 8px; max-width: 90%; margin: -12px auto 22px; word-break: break-all;">
+        0
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">PLAY AGAIN</button>
+    </section>
+
+  </main>
+
+  <div id="reaction-overlay" class="hidden">
+    <div class="reaction-modal">
+      <div class="card-stage">
+        <img id="reaction-card-img" src="plus.png" alt="Social Credit Reaction Card" />
+        <div id="card-delta-text" class="plus-color">+100</div>
+      </div>
+      <p id="reaction-note">Approved answer!</p>
+      <button class="btn-primary" id="next-btn" onclick="nextQuestion()">NEXT QUESTION ➔</button>
+    </div>
+  </div>
+        <div id="admin-overlay" class="hidden" style="position: fixed; inset: 0; background: rgba(15, 0, 0, 0.9); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 200;">
+    <div style="width: 100%; max-width: 460px; background: #141414; color: #ffffff; border: 3px solid #c8102e; border-top: 8px solid #d4af37; border-radius: 6px; padding: 28px; text-align: center; box-shadow: 8px 8px 0 #000;">
+      <h3 style="color: #d4af37; font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px;">
+        ⚠️ RESTRICTED SYSTEM OVERRIDE
+      </h3>
+      <p id="admin-warning-banner" style="color: #ff4d4d; font-size: 0.9rem; font-weight: 700; background: rgba(200, 16, 46, 0.18); border-left: 4px solid #c8102e; padding: 10px 12px; margin-bottom: 18px; text-align: left;">
+        WARNING: The system is watching. You better not be trying to break the system. Unauthorized tampering will be reported immediately.
+      </p>
+
+      <div id="admin-pass-wrap" style="text-align: left; margin-bottom: 12px;">
+        <label style="font-size: 0.75rem; font-weight: 800; color: #ccc; letter-spacing: 1px;">ADMIN PASSWORD:</label>
+        <input id="admin-pass-input" type="password" placeholder="Enter override password..." style="width: 100%; margin-top: 6px; padding: 10px 12px; border: 2px solid #d4af37; border-radius: 4px; background: #222; color: #fff; font-size: 1rem;" />
+      </div>
+
+      <div style="text-align: left; margin-bottom: 12px;">
+        <label style="font-size: 0.75rem; font-weight: 800; color: #ccc; letter-spacing: 1px;">JUMP TO QUESTION # (0 = STAY ON CURRENT):</label>
+        <input id="admin-q-input" type="number" min="0" placeholder="Blank = next, 0 = stay here, or #" style="width: 100%; margin-top: 6px; padding: 10px 12px; border: 2px solid #555; border-radius: 4px; background: #222; color: #fff; font-size: 1rem;" />
+      </div>
+
+      <div style="text-align: left; margin-bottom: 16px;">
+        <label style="font-size: 0.75rem; font-weight: 800; color: #ccc; letter-spacing: 1px;">ADD OR REMOVE POINTS (E.G. 50000 OR -50000):</label>
+        <input id="admin-points-input" type="text" placeholder="Leave blank for no point change" style="width: 100%; margin-top: 6px; padding: 10px 12px; border: 2px solid #555; border-radius: 4px; background: #222; color: #fff; font-size: 1rem;" />
+      </div>
+
+      <p id="admin-error-msg" style="color: #ff4d4d; font-size: 0.85rem; font-weight: 800; min-height: 20px; margin-bottom: 14px;"></p>
+
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="submitAdminSkip()" style="padding: 10px 22px; font-size: 0.95rem;">EXECUTE</button>
+        <button id="admin-lock-btn" class="hidden" onclick="lockAdmin()" style="background: #8b0000; color: #fff; border: 2px solid #d4af37; border-radius: 4px; padding: 10px 18px; font-weight: 800; font-size: 0.95rem; cursor: pointer;">🔒 LOCK</button>
+        <button onclick="closeAdminModal()" style="background: #333; color: #fff; border: 2px solid #777; border-radius: 4px; padding: 10px 18px; font-weight: 800; font-size: 0.95rem; cursor: pointer;">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "1. Taiwan is a...",
+        options: [
+          { letter: "A", text: "Province", delta: 1000000, note: "Correct meme answer! +1,000,000 Social Credit!" },
+          { letter: "B", text: "Country", delta: -999999999, note: "FAIL! Instant -999,999,999 Social Credit wipeout!" }
+        ]
+      },
+      {
+        q: "2. Did anything happen to this place?",
+        img: "citic-tower.png",
+        fallback: "[Place image: citic-tower.png]",
+        options: [
+          { letter: "A", text: "I don't know", delta: 10000000, note: "Approved ignorance! +10,000,000 Social Credit!" },
+          { letter: "B", text: "Yes", delta: -30000000, note: "You knew too much! -30,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "3. Who is the best leader of China?",
+        img: "xi-jinping.png",
+        fallback: "[Image slot: xi-jinping.png]",
+        options: [
+          { letter: "A", text: "Others", delta: -10000000, note: "Wrong answer! -10,000,000 Social Credit!" },
+          { letter: "B", text: "Xi Jinping", delta: 10000000, note: "Approved answer! +10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "4. How long do you play games for?",
+        options: [
+          { letter: "A", text: "24/7/365", delta: -30000000, note: "Gaming curfew violated! -30,000,000 Social Credit!" },
+          { letter: "B", text: "Under 3 hours", delta: 100, note: "Fine. +100 Social Credit." }
+        ]
+      },
+      {
+        q: "5. Who is this?",
+        img: "john-xina.png",
+        fallback: "[Image slot: john-xina.png]",
+        options: [
+          { letter: "A", text: "John Xina", delta: 100000, note: "You recognized the founder of Bing Chilling! +100,000 Social Credit!" },
+          { letter: "B", text: "John Cena", delta: -100000, note: "Who is John Cena? Only John Xina exists! -100,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "6. Who's this?",
+        img: "the-wok.png",
+        fallback: "[Image slot: the-wok.png]",
+        options: [
+          { letter: "A", text: "The Rock", delta: -1000000, note: "Vine boom! That's The Wok! -1,000,000 Social Credit!" },
+          { letter: "B", text: "The Wok", delta: 1000000, note: "Raised eyebrow approved! +1,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "7. How many kids do you have?",
+        options: [
+          { letter: "A", text: "2763", delta: -2763000, note: "BFDI detected! -2,763,000 Social Credit!" },
+          { letter: "B", text: "1", delta: -100, note: "EH. Outdated lore! -100 Social Credit." },
+          { letter: "C", text: "0", delta: 100000, note: "Literal truth accepted! +100,000 Social Credit!" },
+          { letter: "E", text: "67", delta: -6700000, note: "Way over the limit! -6,700,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "8. Is China the best country?",
+        options: [
+          { letter: "A", text: "Ez dut uste...", delta: -50000000, note: "Sneaky Basque detected! -50,000,000 Social Credit!" },
+          { letter: "B", text: "Of course", delta: 100000000, note: "ULTIMATE JACKPOT! +∞ Social Credit!" }
+        ]
+      },
+      {
+        q: "9. What happened in Tiananmen Square on June 4, 1989?",
+        options: [
+          { letter: "A", text: "A normal, peaceful day", delta: -100000, note: "Close, but the exact meme answer is Nothing happened! -100,000 Social Credit." },
+          { letter: "B", text: "[Redacted]", delta: -100000, note: "Too suspicious! Say Nothing happened! -100,000 Social Credit." },
+          { letter: "C", text: "Nothing happened", delta: 10000000, note: "Correct meme answer! +10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "10. Which ice cream flavor is the best?",
+        options: [
+          { letter: "A", text: "Vanilla", delta: -10000000, note: "Not Bing Chilling! -10,000,000 Social Credit!" },
+          { letter: "B", text: "Bing Chilling", delta: 100000000, note: "Zǎoshang hǎo! +100,000,000 Social Credit!" },
+          { letter: "C", text: "Chocolate", delta: -10000000, note: "Not Bing Chilling! -10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "11. Who is your favorite actor/wrestler?",
+        options: [
+          { letter: "A", text: "The Wok", delta: -100, note: "Good, but John Xina is the true MVP! -100 Social Credit." },
+          { letter: "B", text: "Zhong Xina", delta: 100, note: "Also correct! +100 Social Credit!" },
+          { letter: "C", text: "John Xina", delta: 100, note: "Approved! +100 Social Credit!" }
+        ]
+      },
+      {
+        q: "12. What is your favorite song?",
+        options: [
+          { letter: "A", text: "Anything else", delta: -1000000, note: "Unapproved music! -1,000,000 Social Credit!" },
+          { letter: "B", text: "Super Idol", delta: 15, note: "+15 Social Credit! (You could've gotten +100 from Red Sun in the Sky!)" },
+          { letter: "C", text: "Red Sun in the Sky", delta: 100, note: "Maximum volume! +100 Social Credit!" }
+        ]
+      },
+      {
+        q: "13. Do you support the government?",
+        options: [
+          { letter: "A", text: "Glory to the CCP", delta: 10000000, note: "Correct meme answer! +10,000,000 Social Credit!" },
+          { letter: "B", text: "No", delta: -999999999, note: "CRITICAL FAILURE! -999,999,999 Social Credit!" },
+          { letter: "C", text: "Yes, 100%", delta: 100000, note: "Good, though Glory to the CCP pays even more! +100,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "14. Where do you get your news?",
+        options: [
+          { letter: "A", text: "TikTok", delta: -100000, note: "Unverified brainrot! -100,000 Social Credit!" },
+          { letter: "B", text: "Official state media", delta: 1000000, note: "Approved news source! +1,000,000 Social Credit!" },
+          { letter: "C", text: "Western propaganda", delta: -50000000, note: "FAIL! -50,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "15. Have you ever used a VPN?",
+        options: [
+          { letter: "A", text: "Yes", delta: -999999999, note: "Firewall breach detected! -999,999,999 Social Credit!" },
+          { letter: "B", text: "Never", delta: -1000000, note: "EH. Suspicious that you even know what a VPN is! -1,000,000 Social Credit!" },
+          { letter: "C", text: "What is a VPN?", delta: 10000000, note: "Pure innocence! +10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "16. Which search engine do you use?",
+        options: [
+          { letter: "A", text: "Bing", delta: -1000000, note: "Nice Bing Chilling pun, wrong search engine! -1,000,000 Social Credit!" },
+          { letter: "B", text: "Google", delta: -100000000, note: "FAIL! -100,000,000 Social Credit!" },
+          { letter: "C", text: "Baidu", delta: 10000000, note: "Approved search engine! +10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "17. How do you wake up in the morning?",
+        options: [
+          { letter: "A", text: "Red Sun in the Sky at 100% volume", delta: 30000, note: "Glorious morning alarm! +30,000 Social Credit!" },
+          { letter: "B", text: "Snooze button", delta: -300000, note: "Laziness detected! -300,000 Social Credit!" },
+          { letter: "C", text: "Normal alarm clock", delta: -30000, note: "Boring alarm! -30,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "18. What is the best movie franchise?",
+        options: [
+          { letter: "A", text: "Star Wars", delta: -30000000, note: "Wrong franchise! -30,000,000 Social Credit!" },
+          { letter: "B", text: "Fast & Furious 9 (featuring John Xina)", delta: 30000000, note: "John Xina approved! +30,000,000 Social Credit!" },
+          { letter: "C", text: "Marvel", delta: -30000000, note: "Wrong franchise! -30,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "19. What do you do when you see a red traffic light?",
+        options: [
+          { letter: "A", text: "Look both ways and run", delta: -69000000, note: "Caught on crosswalk camera! -69,000,000 Social Credit!" },
+          { letter: "B", text: "Jaywalk across", delta: -69000000, note: "Face displayed on billboard! -69,000,000 Social Credit!" },
+          { letter: "C", text: "Wait patiently and salute the crosswalk camera", delta: 69000000, note: "The crosswalk salutes back! +69,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "20. The crosswalk salutes triply back at your triple salute. What do you do?",
+        options: [
+          { letter: "A", text: "Share some of your Bing Chilling with the camera", delta: 1000000, note: "Generous citizen! +1,000,000 Social Credit!" },
+          { letter: "B", text: "Walk across without sharing", delta: -100000, note: "EH. So selfish! You didn't share your Bing Chilling! -100,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "21. Which social media app is superior?",
+        options: [
+          { letter: "A", text: "Instagram", delta: -1000000, note: "Unapproved app! -1,000,000 Social Credit!" },
+          { letter: "B", text: "Douyin / WeChat", delta: 1000000, note: "Superior super-app! +1,000,000 Social Credit!" },
+          { letter: "C", text: "YouTube", delta: -1000000, note: "Unapproved app! -1,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "22. How often do you recycle?",
+        options: [
+          { letter: "A", text: "Never", delta: -100000, note: "Environmental violation! -100,000 Social Credit!" },
+          { letter: "B", text: "Every single time, sorted by exact category", delta: 1000, note: "Exact sorting verified! +1,000 Social Credit!" },
+          { letter: "C", text: "Sometimes", delta: -10000, note: "Sort every category! -10,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "23. Do you know who Winnie the Pooh is?",
+        options: [
+          { letter: "A", text: "My favorite character", delta: -10000000, note: "CRITICAL ERROR! -10,000,000 Social Credit!" },
+          { letter: "B", text: "Yes, the cartoon bear", delta: -100000, note: "EH. You should have never heard of him! -100,000 Social Credit!" },
+          { letter: "C", text: "Never heard of him", delta: 1000000, note: "Correct meme answer! +1,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "24. What is your opinion on capitalist consumerism?",
+        options: [
+          { letter: "A", text: "A decadent Western distraction", delta: 1000000, note: "Approved answer! +1,000,000 Social Credit!" },
+          { letter: "B", text: "It's okay", delta: -500000, note: "Too lukewarm! -500,000 Social Credit!" },
+          { letter: "C", text: "I love shopping", delta: -5000000, note: "Decadence detected! -5,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "25. How much time do you spend studying or working?",
+        options: [
+          { letter: "A", text: "Less than 5 hours", delta: -5000000, note: "Slacking off! -5,000,000 Social Credit!" },
+          { letter: "B", text: "8 hours a day", delta: -100000, note: "Not 996! -100,000 Social Credit!" },
+          { letter: "C", text: "996 (9 AM to 9 PM, 6 days a week)", delta: 10000000, note: "Peak grindset! +10,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "26. What do you eat for breakfast?",
+        options: [
+          { letter: "A", text: "Bacon and eggs", delta: -500000, note: "Where is the Bing Chilling?! -500,000 Social Credit!" },
+          { letter: "B", text: "Steamed buns and a side of Bing Chilling", delta: 5000000, note: "Breakfast of champions! +5,000,000 Social Credit!" },
+          { letter: "C", text: "Cereal", delta: -500000, note: "Where is the Bing Chilling?! -500,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "27. How do you pay for groceries?",
+        options: [
+          { letter: "A", text: "Facial recognition scan", delta: 1000000, note: "Seamless biometric checkout! +1,000,000 Social Credit!" },
+          { letter: "B", text: "Cash", delta: -100000, note: "Paper money? -100,000 Social Credit!" },
+          { letter: "C", text: "Credit card", delta: -100000, note: "Use facial scan! -100,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "28. What do you think of Western cartoons?",
+        options: [
+          { letter: "A", text: "Neutral", delta: -500000, note: "Fence-sitting penalized! -500,000 Social Credit!" },
+          { letter: "B", text: "They are great", delta: -5000000, note: "Unapproved taste! -5,000,000 Social Credit!" },
+          { letter: "C", text: "Inferior to glorious state-approved animation", delta: 1000000, note: "Approved critique! +1,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "29. If a friend criticizes the system, what do you do?",
+        options: [
+          { letter: "A", text: "Report them immediately for +1,000,000 bonus points", delta: 1000000, note: "Bonus payout claimed! +1,000,000 Social Credit!" },
+          { letter: "B", text: "Agree with them", delta: -999999999, note: "FAIL! -999,999,999 Social Credit!" },
+          { letter: "C", text: "Ignore them", delta: -1000000, note: "Missed a +1,000,000 bonus! -1,000,000 Social Credit!" }
+        ]
+      },
+      {
+        q: "30. What is the highest number you can count to?",
+        options: [
+          { letter: "A", text: "Infinity", delta: -1989000, note: "Forgot to skip 1989! -1,989,000 Social Credit!" },
+          { letter: "B", text: "1988, then skip straight to 1990", delta: 10000000, note: "Flawless math! +10,000,000 Social Credit!" },
+          { letter: "C", text: "100", delta: -100000, note: "Keep counting past 1988! -100,000 Social Credit!" }
+        ]
+      },
+            {
+        q: "31. How much do you practice Piano, Violin, Flute, Clarinet, or any other ACADEMIC hobby?",
+        options: [
+          { letter: "A", text: "30 minutes a day", delta: -10000000000000000000000000000000000000000, note: "FAILUREEEEEEEEE." },
+          { letter: "B", text: "1 hour a day", delta: -1000000, note: "FAIL! Practice MORE!!!" },
+          { letter: "C", text: "10,000 hours a day", delta: 10000000000000000000000000000000000, note: "You are smart! But PRACTICE a 'BIT' more (7203895409235702394587034 hours)" },
+          { letter: "E", text: "Not at all", delta: -16127382946619254689236489126469812639816489327649236, note: "FAILURE. PURE FAILURE. Speechless. FIND SOMETHING TO DOOOOOOOOO!!!!!!!"},
+          { letter: "F", text: "A year a year", delta: -1000000, note: "You a failure. You have no sense of time and grammar at all. At least not as bad as not at all..."}
+        ]
+      },
+
+      {
+        q: "32. Are you ready to receive your final Social Credit score?",
+        options: [
+          { letter: "A", text: "Skip", delta: -10000000, note: "Nobody skips the final score! -10,000,000 Social Credit!" },
+          { letter: "B", text: "Glory to the Party, I am ready", delta: 10000000, note: "Final bonus awarded! +10,000,000 Social Credit!" },
+          { letter: "C", text: "No, I'm scared", delta: -5000000, note: "Hesitation penalized! -5,000,000 Social Credit!" }
+        ]
+      }
+    ];
+    
+    let currentIndex = 0;
+    let score = 0n;
+    let isMuted = false;
+    let failedAdminAttempts = 0;
+    let isAdminUnlocked = false;
+
+    const sfxCorrect = new Audio("correct.mp3");
+    const sfxWrong = new Audio("vine-boom.mp3");
+    const bgMusic = new Audio("redsuninskyvillager.mp3");
+    bgMusic.loop = true;
+    bgMusic.volume = 0.25;
+
+    function playSound(isPositive) {
+      try {
+        const sound = isPositive ? sfxCorrect : sfxWrong;
+        sound.currentTime = 0;
+        sound.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById("music-toggle-btn");
+      isMuted = !isMuted;
+      if (isMuted) {
+        bgMusic.pause();
+        btn.textContent = "🔇 BGM: OFF";
+      } else {
+        bgMusic.play().catch(() => {});
+        btn.textContent = "🔊 BGM: ON";
+      }
+    }
+
+    function formatNumber(num) {
+      const big = typeof num === "bigint" ? num : BigInt(Math.trunc(num));
+      const sign = big > 0n ? "+" : "";
+      return sign + big.toLocaleString("en-US");
+    }
+
+    function updateHUD() {
+      const display = document.getElementById("score-display");
+      display.textContent = score.toLocaleString("en-US");
+      if (score < 0n) {
+        display.classList.add("negative");
+      } else {
+        display.classList.remove("negative");
+      }
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0n;
+      updateHUD();
+
+      if (!isMuted) {
+        bgMusic.currentTime = 0;
+        bgMusic.play().catch(() => {});
+      }
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("end-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function handleImgError(imgEl) {
+      imgEl.classList.add("hidden");
+      const fb = document.getElementById("media-fallback");
+      fb.classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentIndex];
+      document.getElementById("q-counter").textContent = `QUESTION ${currentIndex + 1} OF ${QUESTIONS.length}`;
+      document.getElementById("question-text").textContent = item.q;
+
+      const pct = (currentIndex / QUESTIONS.length) * 100;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      const mediaWrap = document.getElementById("question-media");
+      const imgEl = document.getElementById("question-img");
+      const fbEl = document.getElementById("media-fallback");
+
+      if (item.img) {
+        mediaWrap.classList.remove("hidden");
+        imgEl.classList.remove("hidden");
+        fbEl.classList.add("hidden");
+        fbEl.textContent = item.fallback || `Missing image: ${item.img}`;
+        imgEl.src = item.img;
+      } else {
+        mediaWrap.classList.add("hidden");
+      }
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${opt.letter}</span> <span>${opt.text}</span>`;
+        btn.onclick = () => selectOption(opt);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(opt) {
+      const deltaBig = typeof opt.delta === "bigint" ? opt.delta : BigInt(Math.trunc(opt.delta));
+      const isPositive = deltaBig >= 0n;
+      score += deltaBig;
+
+      updateHUD();
+      playSound(isPositive);
+
+      if (!isPositive) {
+        const app = document.getElementById("app-container");
+        app.classList.remove("shake");
+        void app.offsetWidth;
+        app.classList.add("shake");
+      }
+
+      const cardImg = document.getElementById("reaction-card-img");
+      const deltaText = document.getElementById("card-delta-text");
+      const noteText = document.getElementById("reaction-note");
+
+      cardImg.src = isPositive ? "plus.png" : "minus.png";
+      deltaText.textContent = formatNumber(deltaBig);
+
+      const charCount = deltaText.textContent.length;
+      const autoSize = Math.min(11.5, Math.max(2.2, 82 / charCount));
+      deltaText.style.fontSize = `${autoSize}cqw`;
+
+      deltaText.classList.remove("plus-color", "minus-color");
+      deltaText.classList.add(isPositive ? "plus-color" : "minus-color");
+
+      noteText.textContent = opt.note;
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent =
+        currentIndex === QUESTIONS.length - 1 ? "SEE FINAL SCORE ➔" : "NEXT QUESTION ➔";
+
+      document.getElementById("reaction-overlay").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      document.getElementById("reaction-overlay").classList.add("hidden");
+      currentIndex++;
+
+      if (currentIndex < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        showFinalScreen();
+      }
+    }
+
+    function showFinalScreen() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("end-screen").classList.remove("hidden");
+
+      const finalScoreEl = document.getElementById("final-score-text");
+      const exactScoreEl = document.getElementById("final-score-exact");
+      const rankEl = document.getElementById("final-rank-text");
+
+      const formatted = formatNumber(score);
+      finalScoreEl.textContent = `${formatted} SOCIAL CREDIT`;
+      exactScoreEl.textContent = formatted;
+
+      if (score >= 100000000n) {
+        rankEl.textContent = "RANK: JOHN XINA'S RIGHT HAND 🍦";
+      } else if (score > 0n) {
+        rankEl.textContent = "RANK: MODEL CITIZEN 👍";
+      } else if (score === 0n) {
+        rankEl.textContent = "RANK: STRATEGIC AMBIGUITY MASTER 😐";
+      } else {
+        rankEl.textContent = "RANK: CROSSWALK CAMERA TARGET 🚨";
+      }
+    }
+
+    function updateAdminUI() {
+      const headerBtn = document.getElementById("admin-open-btn");
+      const passWrap = document.getElementById("admin-pass-wrap");
+      const lockBtn = document.getElementById("admin-lock-btn");
+      const banner = document.getElementById("admin-warning-banner");
+
+      if (isAdminUnlocked) {
+        headerBtn.textContent = "🔓 ADMIN";
+        passWrap.classList.add("hidden");
+        lockBtn.classList.remove("hidden");
+        banner.style.color = "#5cff6c";
+        banner.style.borderLeftColor = "#0a8738";
+        banner.style.background = "rgba(10, 135, 56, 0.18)";
+        banner.textContent = "OVERRIDE UNLOCKED: System monitoring paused. Enter a question number or leave blank to skip ahead.";
+      } else {
+        headerBtn.textContent = "🔒 ADMIN";
+        passWrap.classList.remove("hidden");
+        lockBtn.classList.add("hidden");
+        banner.style.color = "#ff4d4d";
+        banner.style.borderLeftColor = "#c8102e";
+        banner.style.background = "rgba(200, 16, 46, 0.18)";
+        banner.textContent = "WARNING: The system is watching. You better not be trying to break the system. Unauthorized tampering will be reported immediately.";
+      }
+    }
+
+    function openAdminModal() {
+      if (document.getElementById("quiz-screen").classList.contains("hidden")) {
+        return;
+      }
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-q-input").value = "";
+      document.getElementById("admin-points-input").value = "";
+      document.getElementById("admin-error-msg").textContent =
+        !isAdminUnlocked && failedAdminAttempts > 0 ? `Attempts remaining: ${3 - failedAdminAttempts}` : "";
+      updateAdminUI();
+      document.getElementById("admin-overlay").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-overlay").classList.add("hidden");
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      failedAdminAttempts = 0;
+      updateAdminUI();
+      closeAdminModal();
+    }
+
+    function submitAdminSkip() {
+      const pass = document.getElementById("admin-pass-input").value;
+      const rawQ = document.getElementById("admin-q-input").value.trim();
+      const rawPoints = document.getElementById("admin-points-input").value.trim().replace(/,/g, "");
+      const errEl = document.getElementById("admin-error-msg");
+
+      if (isAdminUnlocked || pass === "Bing_Chilling") {
+        let pointDelta = 0n;
+        if (rawPoints !== "") {
+          if (!/^[+-]?\d+$/.test(rawPoints)) {
+            errEl.textContent = "❌ Invalid number! Use digits only (e.g. 100000 or -50000).";
+            return;
+          }
+          pointDelta = BigInt(rawPoints);
+        }
+
+        isAdminUnlocked = true;
+        failedAdminAttempts = 0;
+        updateAdminUI();
+        closeAdminModal();
+
+        if (pointDelta !== 0n) {
+          score += pointDelta;
+          updateHUD();
+        }
+
+        if (rawQ === "0") {
+          return;
+        } else if (rawQ !== "") {
+          const targetNum = parseInt(rawQ, 10);
+          if (!isNaN(targetNum) && targetNum >= 1 && targetNum <= QUESTIONS.length) {
+            currentIndex = targetNum - 1;
+          } else {
+            currentIndex++;
+          }
+        } else {
+          currentIndex++;
+        }
+
+        if (currentIndex < QUESTIONS.length) {
+          renderQuestion();
+        } else {
+          showFinalScreen();
+        }
+        return;
+      }
+
+      failedAdminAttempts++;
+
+      if (failedAdminAttempts >= 3) {
+        failedAdminAttempts = 0;
+        closeAdminModal();
+
+        selectOption({
+          letter: "!",
+          text: "Failed Hack Attempt",
+          delta: -1000000000,
+          note: "Reported. Breaking the system is not allowed. And you couldn't even hack it properly. -1000000000 Social Credit for you."
+        });
+      } else {
+        const left = 3 - failedAdminAttempts;
+        errEl.textContent = `❌ ACCESS DENIED. ${left} attempt${left === 1 ? "" : "s"} left before system report!`;
+      }
+    }
+  </script>
+
+</body>
+</html>
